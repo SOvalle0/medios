@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El prompt para que tu IA no escriba como robot</title>
+<meta name="description" content="Convierte la guía de Wikipedia sobre textos escritos por IA en una skill para Claude Code o Codex.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f4f2;color:#171717;font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:640px;margin:0 auto;padding:36px 20px 56px}
+h1{font-size:30px;line-height:1.15;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+p{margin:0 0 14px}
+h2{font-size:19px;margin:32px 0 8px}
+ol{margin:0;padding-left:22px}li{margin:0 0 8px}
+.caja{background:#fff;border-radius:10px;padding:18px;margin:22px 0 12px}
+#prompt{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:0;-webkit-user-select:text;user-select:text}
+button{width:100%;min-height:54px;border:0;border-radius:10px;background:#171717;color:#fff;font:600 17px/1 inherit;font-family:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #171717;outline-offset:3px}
+#aviso{min-height:26px;margin:10px 0 0;font-size:15px}
+a{color:inherit}
+.pie{margin-top:36px;font-size:15px;color:#555}
+</style>
+</head>
+<body>
+<main>
+<h1>Que tu IA deje de escribir como robot</h1>
+<p>Este prompt convierte la guía de Wikipedia en una skill. La configuras una vez y tu IA la usa cada vez que te escribe algo.</p>
+<div class="caja"><pre id="prompt">Lee completa esta guía de Wikipedia sobre cómo se nota que un texto lo escribió una IA:
+https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing
+
+Conviértela en una skill personal que se llame "escribir-como-persona" y guárdala para que funcione en todos mis proyectos. Úsala siempre que escribas o corrijas un texto para mí: correos, posts, guiones y mensajes.
+
+La skill tiene que:
+1. Traer los patrones de la guía explicados en español, cada uno con un ejemplo de cómo suena y cómo se arregla. La guía está en inglés, así que suma también los que se repiten en español.
+2. Revisar cada texto contra esa lista antes de entregármelo, y corregir lo que encuentre.
+3. Mantener lo que quiero decir. No inventes datos, opiniones ni anécdotas para que suene más humano.
+4. Respetar mi forma de escribir. Si tienes textos míos, léelos primero y copia mi tono.
+
+Cuando termines, pruébala con el texto que te pego abajo. Muéstrame el antes, el después y qué patrones encontraste.
+
+[pega aquí un texto tuyo]</pre></div>
+<button type="button" id="copiar">Copiar el prompt</button>
+<p id="aviso" role="status" aria-live="polite"></p>
+<h2>Cómo usarlo</h2>
+<ol>
+<li>Copia el prompt y pégalo en Claude Code o en Codex.</li>
+<li>Cambia la última línea por un correo o un post tuyo.</li>
+<li>Después pídele tus textos como siempre. Si no usa la skill sola, se la nombras.</li>
+</ol>
+<p class="pie">La guía la escribieron los editores de Wikipedia: <a href="https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing">Signs of AI writing</a>. Ojo, que hay personas que también escriben así.<br>Hecho por Sebastián Ovalle, <a href="https://www.instagram.com/sebaovalle0/">@sebaovalle0</a>.</p>
+</main>
+<script>
+var b=document.getElementById("copiar"),p=document.getElementById("prompt"),a=document.getElementById("aviso");
+function elegir(){var r=document.createRange();r.selectNodeContents(p);var s=getSelection();s.removeAllRanges();s.addRange(r)}
+function bien(){b.textContent="Copiado";a.textContent="Ahora pégalo en Claude Code o en Codex.";setTimeout(function(){b.textContent="Copiar el prompt"},4000)}
+function aMano(){elegir();var ok=false;try{ok=document.execCommand("copy")}catch(e){}if(ok){getSelection().removeAllRanges();bien()}else a.textContent="Quedó seleccionado. Mantén apretado el texto y elige Copiar."}
+b.addEventListener("click",function(){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(p.textContent).then(bien,aMano);else aMano()});
+</script>
+</body>
+</html>
